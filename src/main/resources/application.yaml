@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: spring-ai-learning
+  
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: ${GROQ_BASAE_URL}
+      chat:
+        model: ${GROQ_MODAL}
