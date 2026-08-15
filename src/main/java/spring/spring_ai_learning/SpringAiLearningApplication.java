@@ -9,15 +9,19 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class SpringAiLearningApplication {
 
+	ChatClient chatClient;
+
+	public SpringAiLearningApplication(ChatClient chatClient) {
+		this.chatClient = chatClient;
+	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(SpringAiLearningApplication.class, args);
 	}
 
 	@Bean
-	CommandLineRunner testWithCompleteResponse(ChatClient.Builder builder) {
+	CommandLineRunner testWithCompleteResponse() {
 		return args -> {
-			ChatClient chatClient = builder.build();
-
 			String response = chatClient
 					.prompt("Hey my name is tushar explain the meaning of my name to me")
 					.call()
@@ -27,11 +31,8 @@ public class SpringAiLearningApplication {
 	}
 
 	@Bean
-	CommandLineRunner testWithStreamResponse(ChatClient.Builder builder) {
+	CommandLineRunner testWithStreamResponse() {
 		return args -> {
-
-			ChatClient chatClient = builder.build();
-
 			chatClient
 					.prompt("give me the 500 words paragraph on cricket use headings, list, and tables")
 					.stream()
@@ -40,5 +41,4 @@ public class SpringAiLearningApplication {
 					.blockLast();
 		};
 	}
-
 }
