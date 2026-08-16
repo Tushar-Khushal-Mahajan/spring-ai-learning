@@ -25,7 +25,7 @@ public class SpringAiLearningApplication {
 	CommandLineRunner testWithCompleteResponse(OrderService orderService) {
 		return args -> {
 			String response = chatClient
-					.prompt("How much quantity available for iphone?")
+					.prompt("Give all items")
 					.tools(orderService)
 					.call()
 					.content();
