@@ -6,6 +6,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import spring.spring_ai_learning.Services.OrderService;
+
 @SpringBootApplication
 public class SpringAiLearningApplication {
 
@@ -20,10 +22,11 @@ public class SpringAiLearningApplication {
 	}
 
 	@Bean
-	CommandLineRunner testWithCompleteResponse() {
+	CommandLineRunner testWithCompleteResponse(OrderService orderService) {
 		return args -> {
 			String response = chatClient
-					.prompt("Hey my name is tushar explain the meaning of my name to me")
+					.prompt("How much quantity available for iphone?")
+					.tools(orderService)
 					.call()
 					.content();
 			System.out.println("AI RESPONSE: " + response);
